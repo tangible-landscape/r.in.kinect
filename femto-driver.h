@@ -46,7 +46,6 @@ enum femto_color_resolution_t {
  */
 class FemtoDriver {
 public:
-    const unsigned int MAX_QUEUE_SIZE = 2;  // Max number of clouds stored in pointCloudQueue
     // Max number of ms to wait for a frame before refreshing
     // It will still wait indefinitely until it gets a non-null frame
     const unsigned int FRAME_WAIT_TIME = 1000;
@@ -112,6 +111,20 @@ public:
     }
 
     /**
+     * Sets how many of the newest point clouds are kept for get_cloud.
+     * It should be the number of clouds used for one scan, so that get_cloud
+     * does not return clouds older than necessary.
+     * @param size number of point clouds, at least 1
+     */
+    void set_queue_size(int size) {
+        std::lock_guard<std::mutex> lock(queueMutex);
+        maxQueueSize = size > 1 ? size : 1;
+        while (pointCloudQueue.size() > maxQueueSize) {
+            pointCloudQueue.pop_front();
+        }
+    }
+
+    /**
      * Kills the converter thread, and shuts down the pipeline
      */
     void shut_down() {
@@ -119,6 +132,9 @@ public:
         running.store(false);  // Stopping the thread
         queueEmpty.notify_one(); // Notifying the queue
         if (converter.joinable()) converter.join();
+        // Clouds made before the shutdown must not be returned after a restart
+        std::lock_guard<std::mutex> lock(queueMutex);
+        pointCloudQueue.clear();
     }
 
     /**
@@ -131,6 +147,7 @@ public:
 
 private:
     std::deque<pcl::PointCloud<pcl::PointXYZRGB>::Ptr> pointCloudQueue;  // Queue for storing the point clouds for each type
+    size_t maxQueueSize = 1;  // Max number of clouds stored in pointCloudQueue, see set_queue_size
     std::atomic<bool> running;  // Thread-safe running variable
     std::thread converter;  // The thread for converting all the clouds
     femto_color_resolution_t femto_resolution = FEMTO_COLOR_RESOLUTION_ANY;  // Resolution for the color camera
@@ -326,7 +343,7 @@ private:
 
                     // Critical section, locking and removing any stale point clouds
                     std::unique_lock<std::mutex> lock(queueMutex);
-                    if (pointCloudQueue.size() >= MAX_QUEUE_SIZE) {
+                    while (pointCloudQueue.size() >= maxQueueSize) {
                         pointCloudQueue.pop_front();
                     }
 

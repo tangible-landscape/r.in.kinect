@@ -832,6 +832,8 @@ int main(int argc, char **argv)
             else
                 resume_once = false;
         }
+        // keep only as many of the newest clouds as one scan uses
+        femto.set_queue_size(drawing ? 1 : numscan);
         try {
             cloud = femto.get_cloud(use_color, depth2color);
             failed = 0;
