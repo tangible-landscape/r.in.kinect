@@ -45,6 +45,7 @@ extern "C" {
 
 #include <stdlib.h>
 #include <signal.h>
+#include <time.h>
 
 static volatile sig_atomic_t signaled = 0;
 static volatile sig_atomic_t signal_new_input = 0;
@@ -827,8 +828,12 @@ int main(int argc, char **argv)
         if (color_output || drawing)
             use_color = true;
         if (paused) {
-            if (!resume_once)
+            if (!resume_once) {
+                // check for new input every 2 ms instead of using a whole core
+                struct timespec pause_wait = {0, 2 * 1000 * 1000};
+                nanosleep(&pause_wait, NULL);
                 continue;
+            }
             else
                 resume_once = false;
         }
