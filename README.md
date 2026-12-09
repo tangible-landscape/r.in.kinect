@@ -1,24 +1,36 @@
 # r.in.kinect
-GRASS GIS module for importing data from Kinect for Xbox One (Microsoft Kinect v2) into a GRASS GIS raster or vector map.
+GRASS tool for importing data from a depth camera into a GRASS raster or vector map.
+
+This branch (`xbox-one`) supports the Kinect for Xbox One (Kinect v2) depth camera.
+Other branches support the Microsoft Azure Kinect DK (`k4a`) and the Orbbec Femto Bolt (`femto-bolt`).
+
+Run `r.in.kinect --help` for usage and options.
+It is the scanning backend of the [Tangible Landscape](https://tangible-landscape.github.io/) project.
 
 ## Dependencies
  * [libfreenect2](https://github.com/OpenKinect/libfreenect2)
- * [PCL](http://pointclouds.org)
- * OpenCV
- * [GRASS GIS 7](https://grass.osgeo.org)
+ * [PCL 1.15 and higher](http://pointclouds.org)
+ * [OpenCV](https://opencv.org)
+ * [GRASS 8.5 and higher](https://grass.osgeo.org) (cmake-based build)
 
 ## Installation
-Supported platforms include Ubuntu Linux and Mac OS X. Running r.in.kinect on any other platforms is possible but not tested.
+Supported platforms include Ubuntu Linux. Running r.in.kinect on any other platforms is possible but not tested.
 
-For Ubuntu 18.04, you can use [install shell script](https://raw.githubusercontent.com/tangible-landscape/tangible-landscape-install/master/install_Ubuntu-18.04_xbox-one.sh)
- to install all dependencies and r.in.kinect. It will also install [GRASS GIS Tangible Landscape plugin](https://github.com/tangible-landscape/grass-tangible-landscape).
+For Ubuntu 24.04, you can use the [install shell script](https://github.com/tangible-landscape/tangible-landscape-install/blob/master/install_Ubuntu-24.04_xbox-one.sh)
+to install all dependencies and r.in.kinect. It will also install the [GRASS Tangible Landscape plugin](https://github.com/tangible-landscape/grass-tangible-landscape).
 
-Otherwise, please follow official installation guides of dependencies. First test libfreenect2's Protonect binary before you proceed with other steps. Module r.in.kinect can then be downloaded and compiled:
+Otherwise, install the dependencies following their official installation guides, then build and install r.in.kinect with `g.extension`:
 
-    git clone https://github.com/tangible-landscape/r.in.kinect.git
-    cd r.in.kinect
-    make MODULE_TOPDIR=../path/to/grass
-    make install MODULE_TOPDIR=../path/to/grass
+    git clone --single-branch --branch xbox-one https://github.com/tangible-landscape/r.in.kinect.git
+    sudo freenect2_DIR=$HOME/freenect2/lib/cmake/freenect2 \
+        grass --tmp-project XY --exec \
+        g.extension -s extension=r.in.kinect url=$(pwd)/r.in.kinect
 
-You might need to edit the Makefile when an error ocurrs, check specifically you are using the installed PCL version.
+`freenect2_DIR` must point to the directory containing `freenect2Config.cmake`
+in your libfreenect2 installation (not needed if installed under `/usr/local`). PCL, OpenCV and GRASS
+libraries are located automatically through their cmake config files. The `-s`
+flag installs system-wide (under `$GISBASE`); drop it to install for the current
+user only (and remove `sudo`).
 
+To use r.in.kinect interactively for tangible modeling, also install the
+[GRASS Tangible Landscape plugin](https://github.com/tangible-landscape/grass-tangible-landscape).
