@@ -93,16 +93,6 @@ cmake --build build -j$(nproc)
 sudo cmake --install build
 ```
 
-### Build Options
-
-| CMake Option | Default | Description |
-| :--- | :--- | :--- |
-| `CMAKE_BUILD_TYPE` | `Release` | Build configuration (`Release`, `Debug`, `RelWithDebInfo`) |
-| `ENABLE_NATIVE_TUNING` | `ON` | Optimizes binary for host CPU architecture (`-march=native`) |
-| `WITH_OPENCL` | `OFF` | Enables OpenCL packet pipeline support in `libfreenect2` |
-| `GRASS_BIN_DIR` | Auto (`grass --config path`/bin) | Destination path for the compiled `r.in.kinect` executable |
-| `GRASS_DOC_DIR` | Auto (`grass --config path`/docs/html) | Destination path for `r.in.kinect.html` documentation |
-
 ### Custom Dependency Prefixes
 
 If `libfreenect2` or `GRASS` are installed in custom non-standard locations, pass their search paths via `CMAKE_PREFIX_PATH`:
