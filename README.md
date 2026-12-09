@@ -30,7 +30,7 @@ Because Microsoft never released an official cross-platform SDK for the Kinect v
 1. Install prerequisites:
    ```bash
    sudo apt-get install build-essential cmake pkg-config libusb-1.0-0-dev \
-       libturbojpeg0-dev libglfw3-dev beignet-opencl-dev libva-dev libopenni2-dev
+       libturbojpeg0-dev libglfw3-dev libva-dev libopenni2-dev
    ```
 
 2. Clone and build `libfreenect2`:
