@@ -11,7 +11,7 @@ GRASS GIS module for streaming and importing 3D point cloud, depth, and color da
 | Component | Role | Upstream Source / Repository | Ubuntu / Debian Packages | macOS (Homebrew) |
 | :--- | :--- | :--- | :--- | :--- |
 | **libfreenect2** | Camera driver SDK (USB communication, depth packet decoding, color/depth registration) | [OpenKinect/libfreenect2](https://github.com/OpenKinect/libfreenect2) | Source build (see below) | `brew install libfreenect2` |
-| **GRASS GIS** (>= 7.x, 8.x) | GIS application framework & C libraries (`gis`, `raster`, `vector`, `imagery`, `interpfl`, etc.) | [OSGeo/grass](https://github.com/OSGeo/grass) | `grass-dev` `grass-core` | `brew install grass` |
+| **GRASS GIS** (>= 8.5) | GIS application framework & C libraries (`gis`, `raster`, `vector`, `imagery`, `interpfl`, etc.) | [OSGeo/grass](https://github.com/OSGeo/grass) | `grass-dev` `grass-core` | `brew install grass` |
 | **PCL** (>= 1.7) | Point Cloud Library (filtering, segmentation, MLS, transforms) | [PointCloudLibrary/pcl](https://github.com/PointCloudLibrary/pcl) | `libpcl-dev` | `brew install pcl` |
 | **OpenCV** (>= 3.x) | Computer vision matrix & image containers (`opencv_core`) | [opencv/opencv](https://github.com/opencv/opencv) | `libopencv-dev` | `brew install opencv` |
 | **Eigen3** (>= 3.3) | Linear algebra template library | [libeigen/eigen](https://gitlab.com/libeigen/eigen) | `libeigen3-dev` | `brew install eigen` |
