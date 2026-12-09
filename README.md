@@ -16,7 +16,6 @@ GRASS GIS module for streaming and importing 3D point cloud, depth, and color da
 | **OpenCV** (>= 3.x) | Computer vision matrix & image containers (`opencv_core`) | [opencv/opencv](https://github.com/opencv/opencv) | `libopencv-dev` | `brew install opencv` |
 | **Eigen3** (>= 3.3) | Linear algebra template library | [libeigen/eigen](https://gitlab.com/libeigen/eigen) | `libeigen3-dev` | `brew install eigen` |
 | **OpenMP** | Multithreaded grid interpolation | Compilers (GCC/Clang) / LLVM OpenMP | Built into GCC (`libgomp1`) | `brew install libomp` |
-| **GDAL** | Geospatial data abstraction library (required by GRASS vector headers) | [OSGeo/gdal](https://github.com/OSGeo/gdal) | `libgdal-dev` | `brew install gdal` |
 
 ---
 
